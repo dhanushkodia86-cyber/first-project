@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | MyWebsite</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #101d3a, #345b91, #17233d);
+}
+
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 35px;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  color: white;
+}
+
+.logo {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.logo span {
+  color: #65c5ff;
+}
+
+h2 {
+  text-align: center;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #c4d3e8;
+  font-size: 13px;
+  margin-bottom: 32px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 9px;
+  color: #e0eaff;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #ffffff35;
+  background: #ffffff12;
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
+
+.input-group input::placeholder {
+  color: #b6c6da;
+}
+
+.input-group input:focus {
+  border-color: #65c5ff;
+  box-shadow: 0 0 0 3px #65c5ff20;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 65px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9bcfff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  background: none;
+  border: none;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin: 5px 0 25px;
+  color: #d4e2f5;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.remember input {
+  accent-color: #65c5ff;
+}
+
+a {
+  color: #76caff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #65c5ff, #438fff);
+  color: #102442;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px #438fff55;
+}
+
+.message {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 16px;
+  min-height: 18px;
+}
+
+.signup {
+  text-align: center;
+  font-size: 13px;
+  color: #d1dff1;
+  margin-top: 25px;
+}
+
+@media(max-width:480px) {
+  .login-container {
+    padding: 32px 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+  <div class="logo">My<span>Website.</span></div>
+
+  <h2>Welcome Back!</h2>
+
+  <p class="subtitle">
+    Please login to your account
+  </p>
+
+  <form id="loginForm">
+
+    <div class="input-group">
+      <label for="email">Email Address</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+        required
+      >
+    </div>
+
+    <div class="input-group">
+      <label for="password">Password</label>
+
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          required
+          minlength="6"
+        >
+
+        <button
+          type="button"
+          class="toggle-password"
+          id="togglePassword"
+        >SHOW</button>
+      </div>
+    </div>
+
+    <div class="options">
+      <label class="remember">
+        <input type="checkbox" id="remember">
+        Remember me
+      </label>
+
+      <a href="#" id="forgotLink">Forgot password?</a>
+    </div>
+
+    <button type="submit" class="login-btn">
+      Login →
+    </button>
+
+    <div class="message" id="message"></div>
+
+  </form>
+
+  <div class="signup">
+    Don't have an account?
+    <a href="#" id="signupLink">Sign Up</a>
+  </div>
+
+</div>
+
+<script>
+
+// Show / Hide Password
+const password = document.getElementById("password");
+const toggle = document.getElementById("togglePassword");
+
+toggle.addEventListener("click", () => {
+
+  if (password.type === "password") {
+    password.type = "text";
+    toggle.textContent = "HIDE";
+  } else {
+    password.type = "password";
+    toggle.textContent = "SHOW";
+  }
+
+});
+
+// Login Form
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const pass = password.value;
+  const message = document.getElementById("message");
+
+  if (!email || !pass) {
+    message.style.color = "#ff8d8d";
+    message.textContent = "Please fill all fields.";
+    return;
+  }
+
+  message.style.color = "#80ffbb";
+  message.textContent = "Form validated! Connect a backend to authenticate.";
+
+});
+
+// Forgot Password
+document.getElementById("forgotLink")
+.addEventListener("click", function(e) {
+  e.preventDefault();
+  alert("Please contact the administrator to reset your password.");
+});
+
+// Sign Up
+document.getElementById("signupLink")
+.addEventListener("click", function(e) {
+  e.preventDefault();
+  alert("Registration page coming soon!");
+});
+
+</script>
+
+</body>
+</html>
+git initial-scale

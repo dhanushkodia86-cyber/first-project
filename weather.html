@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeatherNow | Live Weather</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  color: white;
+  background:
+    radial-gradient(circle at 15% 20%, #4169a5 0, transparent 35%),
+    linear-gradient(135deg, #101d3a, #172b4d 60%, #263f65);
+  padding: 35px 18px;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span { color: #72c8ff; }
+
+.subtitle {
+  color: #b6c9e5;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 20px;
+  border: 1px solid #ffffff25;
+  border-radius: 14px;
+  background: #ffffff12;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: #aebfd6;
+}
+
+.search-box input:focus {
+  border-color: #72c8ff;
+}
+
+button {
+  border: none;
+  padding: 14px 20px;
+  border-radius: 13px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: .2s;
+}
+
+button:hover { transform: translateY(-2px); }
+
+.search-btn {
+  background: #65c3ff;
+  color: #102442;
+}
+
+.location-btn {
+  background: #ffffff18;
+  color: white;
+  border: 1px solid #ffffff25;
+}
+
+.weather-card {
+  padding: 35px;
+  border: 1px solid #ffffff25;
+  border-radius: 25px;
+  background: linear-gradient(140deg,
+    #ffffff20, #ffffff08);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px #00000025;
+}
+
+.top-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.city {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.date {
+  color: #b8cce8;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.unit-btn {
+  background: #ffffff18;
+  color: white;
+  border: 1px solid #ffffff35;
+}
+
+.main-weather {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 0;
+}
+
+.temperature {
+  font-size: clamp(65px, 12vw, 105px);
+  font-weight: 700;
+  letter-spacing: -7px;
+}
+
+.description {
+  font-size: 19px;
+  color: #c4d9f5;
+  text-transform: capitalize;
+  margin-top: 5px;
+}
+
+.weather-icon {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px #0004);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.detail {
+  padding: 22px 15px;
+  border-radius: 17px;
+  background: #ffffff12;
+  border: 1px solid #ffffff15;
+}
+
+.detail .icon {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.detail .label {
+  color: #b8cce8;
+  font-size: 12px;
+}
+
+.detail .value {
+  font-size: 23px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.status {
+  text-align: center;
+  color: #c1d5ef;
+  margin: 20px 0;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #9fb5d3;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  body { padding: 25px 14px; }
+
+  header {
+    margin-bottom: 28px;
+  }
+
+  .weather-card {
+    padding: 23px 18px;
+  }
+
+  .search-box {
+    flex-wrap: wrap;
+  }
+
+  .search-box input {
+    flex-basis: 100%;
+  }
+
+  .search-btn, .location-btn {
+    flex: 1;
+  }
+
+  .city { font-size: 23px; }
+
+  .weather-icon {
+    width: 110px;
+    height: 110px;
+  }
+
+  .details { gap: 9px; }
+
+  .detail {
+    padding: 16px 10px;
+  }
+
+  .detail .value {
+    font-size: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div>
+    <div class="logo">Weather<span>Now.</span></div>
+    <div class="subtitle">Your daily weather companion</div>
+  </div>
+</header>
+
+<div class="search-box">
+  <input
+    type="text"
+    id="cityInput"
+    placeholder="Search city (e.g. London, Chennai)"
+  >
+  <button class="search-btn" onclick="searchWeather()">
+    Search
+  </button>
+  <button class="location-btn" onclick="getLocation()">
+    📍 Locate Me
+  </button>
+</div>
+
+<div class="weather-card">
+
+  <div class="top-info">
+    <div>
+      <div class="city" id="city">Weather</div>
+      <div class="date" id="date">Loading date...</div>
+    </div>
+
+    <button class="unit-btn" onclick="toggleUnit()" id="unitBtn">
+      °C / °F
+    </button>
+  </div>
+
+  <div class="main-weather">
+    <div>
+      <div class="temperature" id="temp">--°</div>
+      <div class="description" id="description">
+        Search for a city
+      </div>
+      <div class="date" id="feels">Feels like --°</div>
+    </div>
+
+    <img
+      id="weatherIcon"
+      class="weather-icon"
+      src="https://openweathermap.org/img/wn/01d@2x.png"
+      alt="Weather icon"
+    >
+  </div>
+
+  <div class="details">
+
+    <div class="detail">
+      <div class="icon">💧</div>
+      <div class="label">Humidity</div>
+      <div class="value" id="humidity">--%</div>
+    </div>
+
+    <div class="detail">
+      <div class="icon">💨</div>
+      <div class="label">Wind Speed</div>
+      <div class="value" id="wind">-- m/s</div>
+    </div>
+
+    <div class="detail">
+      <div class="icon">🌡️</div>
+      <div class="label">Pressure</div>
+      <div class="value" id="pressure">-- hPa</div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="status" id="status">
+  Enter a city name to see live weather.
+</div>
+
+<footer>
+  Powered by OpenWeatherMap API · WeatherNow
+</footer>
+
+</div>
+
+<script>
+
+// OpenWeatherMap API key
+const API_KEY = "316cd82f6d492193d8b377a33369a4e5";
+
+let currentUnit = "metric";
+let lastWeather = null;
+
+// Date display
+document.getElementById("date").textContent =
+  new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+
+// Search weather by city
+async function searchWeather() {
+  const city = document.getElementById("cityInput").value.trim();
+
+  if (!city) {
+    showStatus("Please enter a city name.");
+    return;
+  }
+
+  const url =
+    `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=${currentUnit}`;
+
+  await fetchWeather(url);
+}
+
+// Fetch weather data
+async function fetchWeather(url) {
+  showStatus("Fetching weather data...");
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.message || "Unable to fetch weather."
+      );
+    }
+
+    lastWeather = data;
+    displayWeather(data);
+
+    showStatus("Weather updated successfully.");
+
+  } catch (error) {
+    showStatus("⚠️ " + error.message);
+  }
+}
+
+// Display weather data
+function displayWeather(data) {
+
+  const unit = currentUnit === "metric" ? "°C" : "°F";
+
+  document.getElementById("city").textContent =
+    `${data.name}, ${data.sys.country}`;
+
+  document.getElementById("temp").textContent =
+    Math.round(data.main.temp) + unit;
+
+  document.getElementById("description").textContent =
+    data.weather[0].description;
+
+  document.getElementById("feels").textContent =
+    `Feels like ${Math.round(data.main.feels_like)}${unit}`;
+
+  document.getElementById("humidity").textContent =
+    data.main.humidity + "%";
+
+  document.getElementById("wind").textContent =
+    data.wind.speed + (currentUnit === "metric" ? " m/s" : " mph");
+
+  document.getElementById("pressure").textContent =
+    data.main.pressure + " hPa";
+
+  document.getElementById("weatherIcon").src =
+    `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+
+  document.getElementById("weatherIcon").alt =
+    data.weather[0].description;
+}
+
+// Celsius / Fahrenheit switch
+function toggleUnit() {
+
+  currentUnit =
+    currentUnit === "metric" ? "imperial" : "metric";
+
+  document.getElementById("unitBtn").textContent =
+    currentUnit === "metric" ? "°C / °F" : "°F / °C";
+
+  if (lastWeather) {
+    const { lat, lon } = lastWeather.coord;
+
+    fetchWeather(
+      `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=${currentUnit}`
+    );
+  }
+}
+
+// Get current location
+function getLocation() {
+
+  if (!navigator.geolocation) {
+    showStatus("Geolocation is not supported by your browser.");
+    return;
+  }
+
+  showStatus("Getting your location...");
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      const url =
+        `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=${currentUnit}`;
+
+      fetchWeather(url);
+
+    },
+    error => {
+      showStatus("Unable to access location. Please allow location permission.");
+    }
+  );
+}
+
+// Status message
+function showStatus(message) {
+  document.getElementById("status").textContent = message;
+}
+
+// Search on Enter key
+document.getElementById("cityInput")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      searchWeather();
+    }
+  });
+
+// Initial weather
+fetchWeather(
+  `https://api.openweathermap.org/data/2.5/weather?q=Chennai&appid=${API_KEY}&units=${currentUnit}`
+);
+
+</script>
+
+</body>
+</html>
